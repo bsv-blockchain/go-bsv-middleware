@@ -1,0 +1,4 @@
+# Historical matches in the PostgreSQL test password description and its first allowlist entry.
+3ae0fc10d58f459240f05811e34becccb63b0126:.github/actions/configure-postgres/action.yml:generic-api-key:65
+eb53867c1059cb09e2eef1408b9da495d2432748:.github/.gitleaks.toml:generic-api-key:32
+eb53867c1059cb09e2eef1408b9da495d2432748:.github/.gitleaks.toml:generic-api-key:38

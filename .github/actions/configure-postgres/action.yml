@@ -62,7 +62,7 @@ outputs:
     description: "Superuser created at container startup"
     value: ${{ steps.postgres-config.outputs.postgres-user }}
   postgres-password:
-    description: "Password for the test superuser (fixed CI test credential, not a secret)"
+    description: "Fixed CI test password for the PostgreSQL superuser"
     value: ${{ steps.postgres-config.outputs.postgres-password }}
   postgres-port:
     description: "Host port mapped to the container's 5432"
