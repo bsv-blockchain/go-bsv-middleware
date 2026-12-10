@@ -8,7 +8,7 @@ title = "gitleaks config for go-bsv-middleware"
 description = "Generic API Key"
 id = "generic-api-key"
 regex = '''(?i)(\bapi[_-]?key\b|\bsecret\b)'''
-[rules.allowlist]
+[[rules.allowlists]]
 description = "Allowlist for test credentials, fixtures, and GitHub Actions workflows"
 regexes = [
     '''gitleaks:allow''',
@@ -28,3 +28,11 @@ paths = [
     '''\.github/env/.*''',
     '''\.gitleaksignore''',
 ]
+
+# The rule also matches the word "secret" in this PostgreSQL test-output description.
+[[rules.allowlists]]
+description = "PostgreSQL test password output description"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^\.github/actions/configure-postgres/action\.yml$''']
+regexes = ['''^\s*description: "Password for the test superuser \(fixed CI test credential, not a secret\)"$''']
